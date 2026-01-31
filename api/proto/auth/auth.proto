@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "virsi.auth.v1;authv1";
+
+service Auth {
+    rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse);
+    rpc LoginUser(LoginUserRequest) returns (LoginUserResponse);
+    rpc IsAdmin(IsAdminRequest) returns (IsAdminResponse);
+};
+
+message RegisterUserRequest {
+    string email = 1;
+    string password = 2;
+}
+
+message RegisterUserResponse {
+    int64 user_id = 1;
+}
+
+message LoginUserRequest {
+    string email = 1;
+    string password = 2;
+    int32 app_id = 3;
+}
+
+message LoginUserResponse {
+    string token = 1;
+}
+
+message IsAdminRequest {
+    int64 user_id = 1;
+}
+
+message IsAdminResponse {
+    bool is_admin = 1;
+}
