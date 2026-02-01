@@ -1,0 +1,6 @@
+env: "local"
+storage_path: "./storage/sso.db"
+tocken_ttl: 24h
+grpc:
+  port: 8000
+  timeout: 10h
